@@ -2,240 +2,190 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Nithin Neelakandan E – XP Portfolio</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<title>Nithin Neelakandan – Software Developer</title>
+<meta name="description" content="Software developer (MCA) with C++/Qt and Oracle GoldenGate experience, and IEEE-published research on securing autonomous vehicles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --xp-blue:#0a246a;
- --xp-light:#3a6ea5;
- --xp-win:#ece9d8;
- --xp-dark:#404040;
-}
-*{box-sizing:border-box;font-family:Tahoma,Verdana,sans-serif}
-body{
- margin:0;height:100vh;overflow:hidden;
- background:url("https://i.imgur.com/zvWTUVu.jpg") center/cover fixed;
-}
+ --bg:#faf1e9;--ink:#33292f;--soft:#5d505c;--line:#e6d3c4;--accent:#3f6878;--warm:#d08754;--peach:#e9b193;--card:#f4e4d6;
+ --sky1:#578190;--sky2:#8da5a8;--sky3:#e9b193;--r1:#7d9aa5;--r2:#578190;--r3:#aa8b4f;--r4:#5d505c;--mist:rgba(233,177,147,.55);--fly:0;
+ --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Mulish",system-ui,"Segoe UI",sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#241e29;--ink:#f4e6da;--soft:#cbbac0;--line:#43394a;--accent:#e9b193;--card:#2e2633;
+ --sky1:#202c35;--sky2:#3d4c5a;--sky3:#8a6a68;--r1:#3b4d5a;--r2:#2f4552;--r3:#5c5039;--r4:#3b3240;--mist:rgba(150,170,190,.16);--fly:1}}
+:root[data-theme="dark"]{
+ --bg:#241e29;--ink:#f4e6da;--soft:#cbbac0;--line:#43394a;--accent:#e9b193;--card:#2e2633;
+ --sky1:#202c35;--sky2:#3d4c5a;--sky3:#8a6a68;--r1:#3b4d5a;--r2:#2f4552;--r3:#5c5039;--r4:#3b3240;--mist:rgba(150,170,190,.16);--fly:1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--sans)}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--ink);padding:8px 14px;z-index:30}.skip:focus{left:8px}
 
-/* DESKTOP */
-.desktop{position:relative;height:calc(100vh - 40px);padding:20px}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;display:flex;justify-content:flex-end;align-items:center;gap:2px;flex-wrap:wrap;
+ background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav a{font:600 15px var(--sans);color:var(--ink);text-decoration:none;padding:6px 11px}
+nav a:hover{box-shadow:inset 0 -2px 0 var(--warm)}
 
-/* WINDOW */
-.window{
- position:absolute;width:520px;background:var(--xp-win);
- border:2px solid var(--xp-dark);
- box-shadow:inset 2px 2px white,inset -2px -2px #808080;
-}
-.title{
- height:28px;padding:4px 8px;color:white;font-weight:bold;
- background:linear-gradient(to right,var(--xp-blue),var(--xp-light));
- display:flex;justify-content:space-between;align-items:center;
- cursor:move;
-}
-.ctrl span{
- background:#d6d6ce;border:1px solid #404040;
- width:18px;height:18px;display:inline-flex;
- align-items:center;justify-content:center;cursor:pointer;
-}
-.content{padding:12px;background:#f5f4ea;font-size:14px}
+.hero{position:relative;min-height:94vh;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 50%,var(--sky3));display:flex;align-items:flex-start;padding:140px 7vw 300px}
+.hero h1{font:700 clamp(2.8rem,8vw,5.8rem)/1 var(--serif);margin:0 0 16px;color:#fff;text-shadow:0 2px 18px rgba(40,50,70,.45)}
+.hero .role{font:600 1.2rem var(--sans);color:#fff;margin:0 0 8px;text-shadow:0 1px 10px rgba(40,50,70,.5)}
+.hero p{max-width:32rem;margin:0 0 26px;font-size:1.1rem;color:#fff;text-shadow:0 1px 10px rgba(40,50,70,.55)}
+.hero .in{position:relative;z-index:2;animation:rise 1.6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.btn,.item a,#paper div>a,#mode{display:inline-block;font:700 16px var(--sans);text-decoration:none;color:#33292f;background:var(--peach);padding:10px 22px;margin:0 12px 10px 0;border:2px solid #33292f;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:4px 5px 0 #33292f;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn.o{background:#faf1e9;border-radius:14px 225px 14px 255px/225px 14px 255px 14px}
+.item a,#paper div>a{font-size:.95rem;padding:6px 16px;box-shadow:3px 4px 0 #33292f}
+#mode{margin:0 0 0 8px;padding:4px 14px;font-size:14px;box-shadow:3px 3px 0 #33292f}
+.btn:hover,.item a:hover,#paper div>a:hover,#mode:hover{transform:translate(2px,3px);box-shadow:1px 1px 0 #33292f}
+.btn:active,.item a:active,#paper div>a:active{transform:translate(4px,5px);box-shadow:0 0 0 #33292f}
+.glow{position:absolute;left:50%;bottom:150px;width:520px;height:260px;margin-left:-260px;background:radial-gradient(closest-side,rgba(255,214,170,.75),transparent);z-index:0}
+.ridges{position:absolute;left:0;bottom:-1px;width:100%;height:340px;z-index:1}
+.mist{position:absolute;left:-30%;width:90%;height:120px;border-radius:50%;background:radial-gradient(closest-side,var(--mist),transparent);filter:blur(14px);animation:mv 70s ease-in-out infinite alternate;z-index:1}
+.m1{bottom:190px}.m2{bottom:80px;left:20%;animation-duration:95s;animation-direction:alternate-reverse}
+@keyframes mv{to{transform:translateX(35%)}}
+.fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe7b0;box-shadow:0 0 10px 3px #ffe7b0;opacity:0;z-index:1;animation:fl 8s ease-in-out infinite}
+@keyframes fl{50%{opacity:calc(var(--fly)*.8);transform:translateY(-22px)}}
 
-/* TASKBAR */
-.taskbar{
- position:fixed;bottom:0;width:100%;height:40px;
- background:linear-gradient(#245edc,#1b4fb3);
- display:flex;align-items:center;padding:0 8px;
-}
-.start{
- background:#3dbf4a;color:white;font-weight:bold;
- padding:6px 14px;border-radius:4px;cursor:pointer;
-}
-
-/* START MENU */
-#startMenu{
- position:fixed;bottom:40px;left:0;width:240px;
- background:var(--xp-win);border:2px solid var(--xp-dark);
- display:none;
-}
-#startMenu div{padding:8px 10px;cursor:pointer}
-#startMenu div:hover{background:#316ac5;color:white}
-
-/* CMD */
-.cmd{background:black;color:#00ff00;font-family:Consolas;height:220px;overflow:auto;padding:6px}
-.cmd-line{display:flex}
-.cmd-line span{margin-right:4px}
-.cmd-input{flex:1;background:black;color:#00ff00;border:none;outline:none}
-
-/* WIDGETS */
-.widgets{position:absolute;right:20px;top:20px;width:220px}
-.widget{
- background:var(--xp-win);border:2px solid var(--xp-dark);
- box-shadow:inset 2px 2px white,inset -2px -2px #808080;
- padding:10px;margin-bottom:12px;font-size:13px;
-}
-
-/* XP ERROR */
-#xpErrorDialog{
- display:none;position:fixed;top:35%;left:50%;
- transform:translate(-50%,-50%);width:320px;
- background:#ece9d8;border:2px solid #404040;z-index:9999;
-}
-#xpErrorDialog .header{
- background:linear-gradient(to right,#0a246a,#3a6ea5);
- color:white;padding:6px;font-weight:bold;
-}
-#xpErrorDialog .body{padding:12px;font-size:13px}
-
-/* MOBILE */
-@media(max-width:768px){
- .window{width:92%!important;left:4%!important}
- .widgets{position:static;width:100%}
- .title{cursor:default}
-}
+main{max-width:980px;margin:0 auto;padding:0 24px 40px}
+section{display:grid;grid-template-columns:190px 1fr;gap:10px 40px;padding:52px 0;border-top:1px solid var(--line)}
+section:first-child{border-top:0}
+h2{font:700 2.1rem/1.2 var(--serif);margin:0}
+h3{font:700 1.5rem/1.3 var(--serif);margin:0 0 4px}
+p{margin:0 0 1em;max-width:66ch}
+.item{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0;margin:0;padding:0}
+.tags,.when{color:var(--soft);font-size:.95rem;margin:0 0 8px}
+ul.pts{margin:0;padding-left:1.2em;max-width:66ch}ul.pts li{margin-bottom:.6em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:26px 0 0}
+.stats div{background:var(--card);border-radius:12px 4px 12px 4px;padding:12px 14px;border-left:4px solid var(--warm)}
+.stats b{display:block;font:700 2rem/1.1 var(--serif)}.stats span{font-size:.9rem;color:var(--soft);line-height:1.3;display:block}
+dl{margin:0}dt{font:700 1.2rem var(--serif);margin-top:16px}dt:first-child{margin-top:0}dd{margin:0;color:var(--soft)}
+.term{background:#2b2330;color:#f4d9c4;font:15px/1.6 ui-monospace,Consolas,monospace;border:2px solid var(--ink);box-shadow:5px 6px 0 var(--warm);border-radius:14px 225px 14px 255px/225px 14px 255px 14px;padding:16px 20px;max-height:230px;overflow:auto}
+.term .row{display:flex;gap:8px}.term input{flex:1;background:none;border:0;color:inherit;font:inherit;outline:0}
+footer{text-align:center;color:var(--soft);padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 40px);font-size:.95rem}
+@media(max-width:720px){section{grid-template-columns:1fr;padding:40px 0}.hero{padding-bottom:220px}.ridges{height:240px}nav{justify-content:center}nav a{padding:5px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.mist,.fly,.hero .in{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
+<a class="skip" href="#about">Skip to content</a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#paper">Research</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="mode" type="button" aria-label="Switch between day and night">Day / Night</button></nav>
 
-<div class="desktop">
+<header class="hero">
+ <div class="glow" aria-hidden="true"></div>
+ <div class="mist m1" aria-hidden="true"></div><div class="mist m2" aria-hidden="true"></div>
+ <div id="flies" aria-hidden="true"></div>
+ <div class="in">
+  <p class="role">Software developer, Thrissur, Kerala</p>
+  <h1>Nithin<br>Neelakandan</h1>
+  <p>I build secure, dependable software in C++, Python and Qt, and I publish research on protecting autonomous vehicles from sensor attacks.</p>
+  <a class="btn" href="#projects">See my projects</a><a class="btn o" href="#contact">Get in touch</a>
+ </div>
+ <svg class="ridges" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 160L130 120 250 160 390 90 530 150 670 100 810 160 970 80 1110 140 1270 100 1440 150V340H0Z" fill="var(--r1)"/>
+  <path d="M0 215C150 170 270 180 410 205S650 140 810 190 1090 225 1270 180 1380 170 1440 190V340H0Z" fill="var(--r2)"/>
+  <path d="M0 262C180 220 330 250 520 258S860 215 1040 250 1340 255 1440 240V340H0Z" fill="var(--r3)"/>
+  <path d="M0 298C220 272 420 300 640 303S1060 278 1440 295V340H0Z" fill="var(--r4)"/>
+  <path d="M0 324C300 306 620 332 960 321S1300 314 1440 320V340H0Z" fill="var(--bg)"/>
+ </svg>
+</header>
 
-<!-- ABOUT -->
-<div class="window" id="about" style="top:40px;left:40px;">
-<div class="title" onmousedown="drag(event,this)">
-About Me <div class="ctrl"><span onclick="closeWin('about')">✖</span></div>
-</div>
-<div class="content">
-<p>Hello! I'm Nithin Neelakandan E, an MCA graduate from Government Engineering College Thrissur, with a strong academic foundation and a keen interest in building secure and intelligent systems. I am deeply passionate about cybersecurity, software development, and staying current with emerging technologies.</p>
-<br>
-<p>I have published a conference paper in the area of autonomous vehicle sensor security, focusing on LiDAR and camera spoofing detection. With a background in BSc Computer Science, I bring hands-on experience in cybersecurity, autonomous systems security, machine learning, and systems programming.</p>
-<hr>
-<i>ℹ️ Use the <b>Start</b> menu to explore more.</i>
-</div>
-</div>
+<main>
+ <section id="about"><h2>About</h2><div>
+  <p>I’m a software developer with an MCA from Government Engineering College Thrissur. Over the past year I developed and supported C++/Qt software and monitored Oracle GoldenGate replication for a banking project at Accenture.</p>
+  <p>Outside work, I research cybersecurity for autonomous systems. My IEEE-published paper detects LiDAR and camera spoofing, and my projects span ROS 2, TPM-backed sensor integrity and network intrusion detection.</p>
+  <div class="stats">
+   <div><b>86%</b><span>spoof detection accuracy</span></div>
+   <div><b>100+ FPS</b><span>real-time detection speed</span></div>
+   <div><b>95%</b><span>route completion in CARLA</span></div>
+   <div><b>1 year</b><span>in a banking-domain project</span></div>
+  </div>
+ </div></section>
 
-<!-- SKILLS -->
-<div class="window" id="skills" style="top:120px;left:300px;display:none">
-<div class="title" onmousedown="drag(event,this)">
-Skills <div class="ctrl"><span onclick="closeWin('skills')">✖</span></div>
-</div>
-<div class="content">
-<b>Cybersecurity</b>
-<p>Intrusion Detection, Vulnerability Assessment, Security Analysis, TPM Implementation</p>
-<hr>
-<b>Programming Languages</b>
-<p>Python, C/C++, SQL</p>
-<hr>
-<b>Machine Learning & AI</b>
-<p>TinyML, Edge Computing, Raspberry Pi, Sensor Data Analysis</p>
-<hr>
-<b>Cloud & Systems</b>
-<p>AWS, Cloud Computing, CARLA Simulator, Autonomous Systems</p>
-</div>
-</div>
+ <section id="experience"><h2>Experience</h2><div>
+  <article class="item"><h3>Accenture, Packaged Development (App Support)</h3><p class="when">August 2025 to August 2026</p>
+   <ul class="pts">
+    <li>Developed and supported HR management software in C++ with STL, using a Qt-based user interface.</li>
+    <li>Monitored Oracle GoldenGate replication (Hive, Apache Spark) for a banking project, checking replication lag every two hours against thresholds.</li>
+    <li>Traced network and system components to find the root cause whenever lag passed the threshold, then fixed it.</li>
+    <li>Raised P1 to P4 tickets and requests, based on criticality, for issues on the client’s internal side.</li>
+   </ul></article>
+ </div></section>
 
-<!-- PROJECTS -->
-<div class="window" id="projects" style="top:80px;left:600px;display:none">
-<div class="title" onmousedown="drag(event,this)">
-Projects <div class="ctrl"><span onclick="closeWin('projects')">✖</span></div>
-</div>
-<div class="content">
+ <section id="skills"><h2>Skills</h2><dl>
+  <dt>Languages</dt><dd>C++ (STL), Python, SQL, Bash</dd>
+  <dt>Frameworks and tools</dt><dd>Qt, PyTorch, ROS 2, Oracle GoldenGate, Hive, Apache Spark, Linux (Ubuntu, Kali)</dd>
+  <dt>Security</dt><dd>Snort, Splunk (SIEM), TPM 2.0, intrusion detection, sensor spoofing detection</dd>
+  <dt>Machine learning and robotics</dt><dd>Computer vision, sensor fusion, SLAM, Isolation Forest, ResNet-50, CARLA, Raspberry Pi, LiDAR, IoT</dd>
+ </dl></section>
 
-<b>CARLA LiDAR Sensor Spoofing Detection</b>
-<p>Advanced system for detecting and mitigating LiDAR and camera sensor spoofing attacks in autonomous vehicles using CARLA simulator.</p>
-<i>Technologies:</i> Python, CARLA, Computer Vision, Cybersecurity  
-<br><a href="https://github.com/enn25/CARLA-LIDAR" target="_blank">GitHub</a>
-<hr>
+ <section id="projects"><h2>Projects</h2><div>
+  <article class="item"><h3>Securing autonomous vehicles with TPM</h3><p class="tags">ROS 2 Jazzy, Raspberry Pi 5, TPM 2.0, Cartographer, Random Forest (PyTorch)</p>
+   <p>A miniature ROS 2 autonomous vehicle with real-time SLAM, sensor fusion and TPM-backed LiDAR spoofing detection, so sensor data stays trustworthy during navigation.</p><a href="https://github.com/enn25/SECURING-AUTONOMOUS-VEHICLES-MITIGATING-SPOOFING-ATTACKS-WITH-TPM" target="_blank" rel="noopener">View on GitHub</a></article>
+  <article class="item"><h3>LiDAR and camera spoofing detection</h3><p class="tags">Python, Isolation Forest, ResNet-50, PyTorch, CUDA, CARLA</p>
+   <p>A LiDAR–camera cross-validation framework that detects and mitigates sensor spoofing in real time, even under adversarial conditions.</p><a href="https://github.com/enn25/CARLA-LIDAR" target="_blank" rel="noopener">View on GitHub</a></article>
+  <article class="item"><h3>Intrusion detection with Snort and Splunk</h3><p class="tags">Snort, Splunk, Kali Linux, custom rules, Bash</p>
+   <p>A real-time intrusion detection system for enterprise networks. It detects DDoS, packet flooding and port scans, and shows them on central SIEM dashboards.</p><a href="https://github.com/enn25/Intrusion-Detection-System-using-Snort-with-Splunk-Visualization" target="_blank" rel="noopener">View on GitHub</a></article>
+  <article class="item"><h3>Hospital management app with hidden chatbot</h3><p class="tags">Flutter, Firebase, GUI development, security</p>
+   <p>A hospital management app with a disguised interface and an integrated hidden chatbot.</p><a href="https://github.com/enn25/Disguised-Hospital-Management-App-with-Hidden-Chatbot-Spy-App" target="_blank" rel="noopener">View on GitHub</a></article>
+ </div></section>
 
-<b>Autonomous Vehicle Security with TPM</b>
-<p>Comprehensive security solution for autonomous vehicles implementing Trusted Platform Module (TPM).</p>
-<i>Technologies:</i> Python, TPM, Cryptography, Security  
-<br><a href="https://github.com/enn25/SECURING-AUTONOMOUS-VEHICLES-MITIGATING-SPOOFING-ATTACKS-WITH-TPM" target="_blank">GitHub</a>
-<hr>
+ <section id="paper"><h2>Publication</h2><div>
+  <h3>Detection of LiDAR and Camera Sensor Spoofing in Autonomous Vehicles</h3><p class="when">PICC 2025 Conference, IEEE Xplore, October 2025</p>
+  <p>A cross-sensor spoof detection framework with encrypted sensor integrity. It combines Isolation Forest anomaly detection with ResNet-50 deep learning.</p>
+  <p>In the CARLA simulator it reached 86% detection accuracy (precision 0.84, recall 0.88), over 100 FPS, and 95% route completion.</p>
+  <a href="https://ieeexplore.ieee.org/document/11291388" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+ </div></section>
 
-<b>Hospital Management with Hidden Chatbot</b>
-<p>Innovative hospital management application featuring a disguised interface with an integrated hidden chatbot spy system.</p>
-<i>Technologies:</i> Flutter, Firebase, GUI Development, Security  
-<br><a href="https://github.com/enn25/Disguised-Hospital-Management-App-with-Hidden-Chatbot-Spy-App" target="_blank">GitHub</a>
-<hr>
+ <section id="education"><h2>Education</h2><div>
+  <div class="item"><h3>Master of Computer Applications</h3><p class="when">Government Engineering College Thrissur, 2023 to 2025, CGPA 8.63</p></div>
+  <div class="item"><h3>BSc Computer Science</h3><p class="when">Sri C. Achutha Menon Government College Thrissur, 2019 to 2022, CGPA 7.33</p></div>
+  <div class="item"><h3>Certifications</h3><p class="when">Mastercard Cybersecurity Virtual Experience Program (Forage), August 2025<br>Cloud Computing (NPTEL), 75%, January to April 2024</p></div>
+ </div></section>
 
-<b>Intrusion Detection System</b>
-<p>Network intrusion detection system using Snort with Splunk visualization.</p>
-<i>Technologies:</i> Snort, Splunk, Network Security, SIEM  
-<br><a href="https://github.com/enn25/Intrusion-Detection-System-using-Snort-with-Splunk-Visualization" target="_blank">GitHub</a>
-
-</div>
-</div>
-
-<!-- PUBLICATION -->
-<div class="window" id="pub" style="top:300px;left:300px;display:none">
-<div class="title" onmousedown="drag(event,this)">
-Publication <div class="ctrl"><span onclick="closeWin('pub')">✖</span></div>
-</div>
-<div class="content">
-<b>Detection of LiDAR and Camera Sensor Spoofing in Autonomous Vehicles</b>
-<p>Published research proposing a cross-sensor spoof detection framework combining LiDAR–camera validation with machine learning and deep learning.</p>
-<a href="https://ieeexplore.ieee.org/document/11291388" target="_blank">IEEE Xplore – PICC 2025</a>
-</div>
-</div>
-
-<!-- CMD -->
-<div class="window" id="cmdWin" style="top:160px;left:120px;display:none">
-<div class="title" onmousedown="drag(event,this)">
-Command Prompt <div class="ctrl"><span onclick="closeWin('cmdWin')">✖</span></div>
-</div>
-<div class="content cmd" id="cmd">
-<div>Microsoft Windows XP [Version 5.1]</div>
-<div class="cmd-line"><span>C:\&gt;</span><input class="cmd-input" onkeydown="cmdEnter(event)"></div>
-</div>
-</div>
-
-<!-- WIDGETS -->
-<div class="widgets">
-<div class="widget"><b>🕒 Time</b><div id="clock"></div></div>
-<div class="widget"><b>👤 Profile</b><br>Nithin Neelakandan E<br>Software Developer</div>
-<div class="widget"><b>💡 Tip</b><br>Try <code>cat resume.txt</code> in Command Prompt</div>
-</div>
-
-</div>
-
-<!-- TASKBAR -->
-<div class="taskbar">
-<div class="start" onclick="toggleStart()">Start</div>
-</div>
-
-<!-- START MENU -->
-<div id="startMenu">
-<div onclick="openWin('about')">About Me</div>
-<div onclick="openWin('skills')">Skills</div>
-<div onclick="openWin('projects')">Projects</div>
-<div onclick="openWin('pub')">Publications</div>
-<div onclick="openWin('cmdWin')">Command Prompt</div>
-<div onclick="shutdownXp()">Shut Down</div>
-</div>
-
-<!-- XP ERROR -->
-<div id="xpErrorDialog">
-<div class="header">Windows XP</div>
-<div class="body">
-❌ <b>Unexpected Shutdown Error</b><br><br>
-Too much talent detected.<br>Please hire immediately 😄
-<br><br><button onclick="closeXpError()">OK</button>
-</div>
-</div>
-
-<audio id="xpShutdownSound" src="https://www.myinstants.com/media/sounds/windows-xp-shutdown.mp3"></audio>
+ <section id="contact"><h2>Contact</h2><div>
+  <p>I’m open to software developer roles. The quickest way to reach me is email.</p>
+  <a class="btn" href="mailto:nithinneelakandan25@gmail.com">Email me</a><a class="btn o" href="https://github.com/enn25" target="_blank" rel="noopener">GitHub</a>
+  <h3 style="margin-top:28px">Terminal</h3>
+  <div class="term" id="term" role="log" aria-live="polite"><div>Type <b>help</b> to see what you can ask.</div></div>
+ </div></section>
+</main>
+<footer>Made in Thrissur, Kerala.</footer>
 
 <script>
-let z=2;
-function openWin(id){let w=document.getElementById(id);w.style.display="block";w.style.zIndex=++z;startMenu.style.display="none";}
-function closeWin(id){document.getElementById(id).style.display="none";}
-function toggleStart(){startMenu.style.display=startMenu.style.display=="block"?"none":"block";}
-function drag(e,t){if(window.innerWidth<768)return;let w=t.parentElement;w.style.zIndex=++z;let x=e.clientX,y=e.clientY;document.onmousemove=ev=>{w.style.left=(ev.clientX-x+w.offsetLeft)+"px";w.style.top=(ev.clientY-y+w.offsetTop)+"px";x=ev.clientX;y=ev.clientY;};document.onmouseup=()=>document.onmousemove=null;}
-setInterval(()=>{document.getElementById("clock").innerText=new Date().toLocaleTimeString();},1000);
-function cmdEnter(e){if(e.key==="Enter"){let v=e.target.value.trim();let c=document.getElementById("cmd");if(v==="whoami")c.innerHTML+=`<div>nithin\\developer</div>`;else if(v==="cat resume.txt")c.innerHTML+=`<div>MCA Graduate | Cybersecurity | Autonomous Systems</div>`;else c.innerHTML+=`<div>'${v}' not recognized.</div>`;c.innerHTML+=`<div class="cmd-line"><span>C:\\&gt;</span><input class="cmd-input" onkeydown="cmdEnter(event)"></div>`;c.scrollTop=c.scrollHeight;e.target.remove();}}
-function shutdownXp(){startMenu.style.display="none";document.getElementById("xpShutdownSound").play();setTimeout(()=>{document.getElementById("xpErrorDialog").style.display="block"},1200);}
-function closeXpError(){document.getElementById("xpErrorDialog").style.display="none";}
+var root=document.documentElement;
+document.getElementById("mode").onclick=function(){
+ var d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+ root.dataset.theme=d?"light":"dark";};
+var f=document.getElementById("flies");
+for(var i=0;i<14;i++){var s=document.createElement("span");s.className="fly";
+ s.style.left=(5+Math.random()*90)+"%";s.style.bottom=(8+Math.random()*30)+"%";
+ s.style.animationDelay=(-Math.random()*8)+"s";s.style.animationDuration=(6+Math.random()*6)+"s";f.appendChild(s);}
+var term=document.getElementById("term"),out={
+ help:"Try: whoami, cat resume.txt, skills, experience, contact, clear",
+ whoami:"nithin, software developer",
+ "cat resume.txt":"MCA | C++, Qt, Python | Cybersecurity and autonomous systems | IEEE published",
+ skills:"C++, Python, SQL, Bash, Qt, PyTorch, ROS 2, Snort, Splunk",
+ experience:"Accenture, Aug 2025 to Aug 2026: C++/Qt app support and Oracle GoldenGate monitoring",
+ contact:"nithinneelakandan25@gmail.com"};
+function prompt(){
+ var r=document.createElement("div");r.className="row";
+ r.innerHTML='<span>$</span><input aria-label="Terminal command" autocomplete="off" spellcheck="false">';
+ term.appendChild(r);var inp=r.querySelector("input");
+ inp.addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;var v=inp.value.trim();
+  if(v==="clear"){term.innerHTML="";prompt();term.querySelector("input").focus();return;}
+  var d=document.createElement("div");d.textContent=v in out?out[v]:"'"+v+"' not recognized. Type help.";
+  inp.disabled=true;term.appendChild(d);prompt();term.querySelector(".row:last-child input").focus();term.scrollTop=term.scrollHeight;});
+}
+prompt();
 </script>
-
 </body>
 </html>
